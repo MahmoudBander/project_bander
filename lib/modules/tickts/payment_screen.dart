@@ -3,6 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class PaymentScreen extends StatefulWidget {
+  // 1. استقبال السعر الإجمالي من الشاشة السابقة
+  final double totalPrice;
+
+  const PaymentScreen({super.key, required this.totalPrice});
+
   @override
   _PaymentScreenState createState() => _PaymentScreenState();
 }
@@ -12,7 +17,6 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // TODO: implement build
     return Scaffold(
       body: Stack(
         children: [
@@ -37,9 +41,9 @@ class _PaymentScreenState extends State<PaymentScreen> {
                     onPressed: () {
                       Navigator.pop(context);
                     },
-                    icon: Icon(Icons.arrow_back, color: Colors.white),
+                    icon: const Icon(Icons.arrow_back, color: Colors.white),
                   ),
-                  SizedBox(width: 120),
+                  const SizedBox(width: 120),
                   Text(
                     "الدفع",
                     style: GoogleFonts.cairo(
@@ -48,7 +52,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                       color: Colors.white,
                     ),
                   ),
-                  Spacer(),
+                  const Spacer(),
                 ],
               ),
             ),
@@ -58,19 +62,18 @@ class _PaymentScreenState extends State<PaymentScreen> {
             left: 32,
             right: 32,
             bottom: 40,
-
-            child: SizedBox(
+            child: SingleChildScrollView( // أضفت سكرول بسيط لضمان عدم حدوث Overflow
               child: Column(
                 children: [
                   Directionality(
                     textDirection: TextDirection.rtl,
                     child: Container(
                       width: double.infinity,
-                      padding: EdgeInsets.all(16),
+                      padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(25),
-                        boxShadow: [
+                        boxShadow: const [
                           BoxShadow(color: Colors.black12, blurRadius: 10),
                         ],
                       ),
@@ -84,147 +87,26 @@ class _PaymentScreenState extends State<PaymentScreen> {
                               fontWeight: FontWeight.w700,
                             ),
                           ),
-                          SizedBox(height: 50),
-                          GestureDetector(
-                            onTap: () {
-                              setState(() {
-                                selectedPaymentMethod = 0;
-                              });
-                            },
-                            child: Row(
-                              children: [
-                                Icon(Icons.credit_card, color: Colors.black),
-                                SizedBox(width: 12),
-                                Text(
-                                  "بطاقة ائتمان",
-                                  style: GoogleFonts.cairo(
-                                    fontSize: 24,
-                                    fontWeight: FontWeight.w400,
-                                  ),
-                                ),
-                                Spacer(),
-                                Icon(
-                                  selectedPaymentMethod == 0
-                                      ? Icons.radio_button_checked
-                                      : Icons.radio_button_unchecked,
-                                  color: selectedPaymentMethod == 0
-                                      ? Colors.black
-                                      : Colors.black54,
-                                  size: 35,
-                                ),
-                              ],
-                            ),
-                          ),
-                          SizedBox(height: 50),
-                          GestureDetector(
-                            onTap: () {
-                              setState(() {
-                                selectedPaymentMethod = 1;
-                              });
-                            },
-                            child: Row(
-                              children: [
-                                Icon(Icons.paypal, color: Colors.black),
-                                SizedBox(width: 12),
-                                Text(
-                                  "PayPal",
-                                  style: GoogleFonts.cairo(
-                                    fontSize: 24,
-                                    fontWeight: FontWeight.w400,
-                                  ),
-                                ),
-                                Spacer(),
-                                Icon(
-                                  selectedPaymentMethod == 1
-                                      ? Icons.radio_button_checked
-                                      : Icons.radio_button_unchecked,
-                                  color: selectedPaymentMethod == 1
-                                      ? Colors.black
-                                      : Colors.black54,
-                                  size: 35,
-                                ),
-                              ],
-                            ),
-                          ),
-                          SizedBox(height: 50),
-                          GestureDetector(
-                            onTap: () {
-                              setState(() {
-                                selectedPaymentMethod = 2;
-                              });
-                            },
-                            child: Row(
-                              children: [
-                                Icon(
-                                  Icons.account_balance_wallet,
-                                  color: Colors.black,
-                                ),
-                                SizedBox(width: 12),
-                                Text(
-                                  "المحفظه الإلكترونية",
-                                  style: GoogleFonts.cairo(
-                                    fontSize: 24,
-                                    fontWeight: FontWeight.w400,
-                                  ),
-                                ),
-                                Spacer(),
-                                Icon(
-                                  selectedPaymentMethod == 2
-                                      ? Icons.radio_button_checked
-                                      : Icons.radio_button_unchecked,
-                                  color: selectedPaymentMethod == 2
-                                      ? Colors.black
-                                      : Colors.black54,
-                                  size: 35,
-                                ),
-                              ],
-                            ),
-                          ),
-                          SizedBox(height: 50),
-                          GestureDetector(
-                            onTap: () {
-                              setState(() {
-                                selectedPaymentMethod = 3;
-                              });
-                            },
-                            child: Row(
-                              children: [
-                                Icon(
-                                  Icons.attach_money_outlined,
-                                  color: Colors.black,
-                                ),
-                                SizedBox(width: 12),
-                                Text(
-                                  "نقدا في المحطة",
-                                  style: GoogleFonts.cairo(
-                                    fontSize: 24,
-                                    fontWeight: FontWeight.w400,
-                                  ),
-                                ),
-                                Spacer(),
-                                Icon(
-                                  selectedPaymentMethod == 3
-                                      ? Icons.radio_button_checked
-                                      : Icons.radio_button_unchecked,
-                                  color: selectedPaymentMethod == 3
-                                      ? Colors.black
-                                      : Colors.black54,
-                                  size: 35,
-                                ),
-                              ],
-                            ),
-                          ),
-                          SizedBox(height: 50),
+                          const SizedBox(height: 50),
+                          _buildPaymentMethod(0, Icons.credit_card, "بطاقة ائتمان"),
+                          const SizedBox(height: 50),
+                          _buildPaymentMethod(1, Icons.paypal, "PayPal"),
+                          const SizedBox(height: 50),
+                          _buildPaymentMethod(2, Icons.account_balance_wallet, "المحفظه الإلكترونية"),
+                          const SizedBox(height: 50),
+                          _buildPaymentMethod(3, Icons.attach_money_outlined, "نقدا في المحطة"),
+                          const SizedBox(height: 50),
                         ],
                       ),
                     ),
                   ),
-                  SizedBox(height: 40),
+                  const SizedBox(height: 40),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
+                      // 2. عرض السعر المستلم ديناميكياً
                       Text(
-                        "320 جنية",
+                        "${widget.totalPrice.toStringAsFixed(0)} ج.م",
                         style: GoogleFonts.cairo(
                           fontSize: 20,
                           fontWeight: FontWeight.w700,
@@ -240,7 +122,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                       ),
                     ],
                   ),
-                  SizedBox(height: 65),
+                  const SizedBox(height: 65),
                   SizedBox(
                     width: double.infinity,
                     height: 72,
@@ -248,23 +130,15 @@ class _PaymentScreenState extends State<PaymentScreen> {
                       onPressed: () {
                         String method = "";
                         switch (selectedPaymentMethod) {
-                          case 0:
-                            method = "بطاقة ائتمان";
-                            break;
-                          case 1:
-                            method = "PayPal";
-                            break;
-                          case 2:
-                            method = "المحفظه الإلكترونية";
-                            break;
-                          case 3:
-                            method = "نقدا في المحطة";
-                            break;
+                          case 0: method = "بطاقة ائتمان"; break;
+                          case 1: method = "PayPal"; break;
+                          case 2: method = "المحفظه الإلكترونية"; break;
+                          case 3: method = "نقدا في المحطة"; break;
                         }
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            content: Text("تم اختيار: $method"),
-                            duration: Duration(seconds: 2),
+                            content: Text("تم اختيار: $method بمبلغ ${widget.totalPrice}"),
+                            duration: const Duration(seconds: 2),
                           ),
                         );
                       },
@@ -289,6 +163,40 @@ class _PaymentScreenState extends State<PaymentScreen> {
                 ],
               ),
             ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ويدجيت مساعد لبناء طرق الدفع لتقليل تكرار الكود
+  Widget _buildPaymentMethod(int index, IconData icon, String label) {
+    return GestureDetector(
+      onTap: () {
+        setState(() {
+          selectedPaymentMethod = index;
+        });
+      },
+      child: Row(
+        children: [
+          Icon(icon, color: Colors.black),
+          const SizedBox(width: 12),
+          Text(
+            label,
+            style: GoogleFonts.cairo(
+              fontSize: 24,
+              fontWeight: FontWeight.w400,
+            ),
+          ),
+          const Spacer(),
+          Icon(
+            selectedPaymentMethod == index
+                ? Icons.radio_button_checked
+                : Icons.radio_button_unchecked,
+            color: selectedPaymentMethod == index
+                ? Colors.black
+                : Colors.black54,
+            size: 35,
           ),
         ],
       ),
