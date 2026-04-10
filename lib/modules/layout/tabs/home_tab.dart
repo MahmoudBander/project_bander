@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import '../../../core/theme/app_color.dart';
+import '../../widget/drawer/my_custom_drawer.dart';
 import '../data/passenger_data.dart';
 
 class HomeTab extends StatefulWidget {
@@ -25,7 +26,7 @@ class _HomeTabState extends State<HomeTab> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      drawer: Drawer(),// استخدمت Scaffold لضمان استقرار الشاشة
+      drawer: MyCustomDrawer(),// استخدمت Scaffold لضمان استقرار الشاشة
       body: Container(
         width: double.infinity,
         height: double.infinity,
@@ -205,7 +206,7 @@ class _HomeTabState extends State<HomeTab> {
           text,
           style: const TextStyle(
             fontFamily: "Cairo",
-            fontSize: 24,
+            fontSize: 20,
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -327,9 +328,9 @@ class _HomeTabState extends State<HomeTab> {
       children: [
         Text(
           route,
-          style: const TextStyle(
+          style:  TextStyle(
             fontFamily: "Cairo",
-            fontSize: 20,
+            fontSize: 18,
             fontWeight: FontWeight.w600,
             color: Colors.black,
           ),

@@ -21,8 +21,14 @@ class _SeatsscreenState extends State<Seatsscreen> {
         children: [
           Column(
             children: [
-              Container(height: 200, width: double.infinity, color: Colors.black),
-              Expanded(child: Container(width: double.infinity, color: Colors.white)),
+              Container(
+                height: 200,
+                width: double.infinity,
+                color: Colors.black,
+              ),
+              Expanded(
+                child: Container(width: double.infinity, color: Colors.white),
+              ),
             ],
           ),
           SafeArea(
@@ -37,7 +43,11 @@ class _SeatsscreenState extends State<Seatsscreen> {
                   const SizedBox(width: 75),
                   Text(
                     "اختر مقعدك ",
-                    style: GoogleFonts.cairo(fontSize: 24, fontWeight: FontWeight.w700, color: Colors.white),
+                    style: GoogleFonts.cairo(
+                      fontSize: 24,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.white,
+                    ),
                   ),
                 ],
               ),
@@ -59,7 +69,9 @@ class _SeatsscreenState extends State<Seatsscreen> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(25),
-                        boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 10)],
+                        boxShadow: const [
+                          BoxShadow(color: Colors.black12, blurRadius: 10),
+                        ],
                       ),
                       child: SingleChildScrollView(
                         child: Column(
@@ -88,7 +100,9 @@ class _SeatsscreenState extends State<Seatsscreen> {
                               onSeatsSelected: (List<String> list) {
                                 setState(() {
                                   selectedSeats = list; // تحديث القائمة
-                                  print("DEBUG: الكراسي في الشاشة الرئيسية بقت: $selectedSeats");
+                                  print(
+                                    "DEBUG: الكراسي في الشاشة الرئيسية بقت: $selectedSeats",
+                                  );
                                 });
                               },
                             ),
@@ -115,17 +129,28 @@ class _SeatsscreenState extends State<Seatsscreen> {
                         );
                       } else {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text("برجاء اختيار مقعد أولاً", textAlign: TextAlign.right)),
+                          const SnackBar(
+                            content: Text(
+                              "برجاء اختيار مقعد أولاً",
+                              textAlign: TextAlign.right,
+                            ),
+                          ),
                         );
                       }
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.black,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(59)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(59),
+                      ),
                     ),
                     child: Text(
                       "تأكيد الاختيار",
-                      style: GoogleFonts.cairo(fontWeight: FontWeight.w700, fontSize: 32, color: Colors.white),
+                      style: GoogleFonts.cairo(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 32,
+                        color: Colors.white,
+                      ),
                     ),
                   ),
                 ),
@@ -144,7 +169,14 @@ class _SeatsscreenState extends State<Seatsscreen> {
         color: isSelected ? Colors.black : Colors.grey.shade300,
         borderRadius: BorderRadius.circular(25),
       ),
-      child: Text(text, style: GoogleFonts.cairo(fontSize: 16, fontWeight: FontWeight.w700, color: isSelected ? Colors.white : Colors.black)),
+      child: Text(
+        text,
+        style: GoogleFonts.cairo(
+          fontSize: 16,
+          fontWeight: FontWeight.w700,
+          color: isSelected ? Colors.white : Colors.black,
+        ),
+      ),
     );
   }
 
@@ -153,7 +185,10 @@ class _SeatsscreenState extends State<Seatsscreen> {
       children: [
         CircleAvatar(radius: 15, backgroundColor: color),
         const SizedBox(width: 12),
-        Text(text, style: GoogleFonts.cairo(fontSize: 20, fontWeight: FontWeight.w400)),
+        Text(
+          text,
+          style: GoogleFonts.cairo(fontSize: 20, fontWeight: FontWeight.w400),
+        ),
       ],
     );
   }

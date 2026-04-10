@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:project_bander/features/auth/presention/pages/login_screen.dart';
 import '../layout/home.dart';
 
 class OnboardingScreen extends StatefulWidget {
@@ -189,12 +190,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             curve: Curves.easeInOut,
                           );
                         } else {
-                          Navigator.pushNamedAndRemoveUntil(
-                            context,
-                            Home.route,
-                                (route) => false, // بيمسح الصفحات اللي فاتت عشان يظهر البوتوم بار كأنك لسه داخل
-                            arguments: 4,     // رقم 3 هو الـ Index بتاع صفحة "تذاكري" في الـ list بتاعتك
-                          );
+                         Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) =>LoginScreen() ));
                         }
                       },
                       child: Text(

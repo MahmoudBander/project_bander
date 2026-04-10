@@ -100,7 +100,7 @@ class _HomeState extends State<Home> {
           ),
         ],
       ),
-      drawer: const Drawer(),
+
       body: tabs[currentIndex],
     );
   }

@@ -48,8 +48,8 @@ class _StatusState extends State<Status> {
               "هل انت مؤهل  الحصول علي خصم ؟",
               style: TextStyle(
                 fontFamily: "Cairo",
-                fontSize: 26,
-                fontWeight: FontWeight.bold,
+                fontSize: 24,
+                fontWeight: FontWeight.w700,
               ),
             ),
             Text(
@@ -57,7 +57,7 @@ class _StatusState extends State<Status> {
               style: TextStyle(
                 fontFamily: "Cairo",
                 fontSize: 16,
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.w400,
                 color: Colors.grey,
               ),
             ),

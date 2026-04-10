@@ -69,6 +69,7 @@ flutter:
     - assets/images/icon_img/
     - assets/images/logo_img/
     - assets/images/seats_img/
+    - assets/images/icons/
 
   # assets:
   #   - images/a_dot_burr.jpeg
@@ -89,6 +90,7 @@ flutter:
      - family: Cairo
        fonts:
          - asset: assets/fonts/Cairo-Regular.ttf
+#         - asset: assets/fonts/Cairo-Bold.ttf
            weight: 700
   #       - asset: fonts/Schyler-Italic.ttf
   #         style: italic

@@ -37,38 +37,36 @@ class _PassengerDataState extends State<PassengerData> {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 40), // لموازنة زر الرجوع
+                  const SizedBox(width: 40),
                 ],
               ),
             ),
-            SizedBox(height: 10,),
             const Divider(height: 1, thickness: 1),
-            const SizedBox(height: 60),
+            const SizedBox(height: 70),
 
-            // حقل الاسم بالكامل
+            // الحقول المطلوبة مع الظل المعدل
             buildReadOnlyField(
               label: "الاسم بالكامل",
               value: "ريم احمد محمد",
               icon: Icons.person_outline,
             ),
-            const SizedBox(height: 40),
+            const SizedBox(height: 60),
 
-            // حقل الرقم القومي
             buildReadOnlyField(
               label: "الرقم القومي",
               value: "47840677828923",
               icon: Icons.badge_outlined,
             ),
-            const SizedBox(height: 40),
+            const SizedBox(height: 60),
 
-            // حقل تاريخ الميلاد
             buildReadOnlyField(
               label: "تاريخ الميلاد",
               value: "15 \\ 03 \\ 2000",
               icon: Icons.calendar_month_outlined,
             ),
 
-            // const Spacer(),
+            const SizedBox(height: 45),
+
 
             // زر متابعه
             Padding(
@@ -79,20 +77,20 @@ class _PassengerDataState extends State<PassengerData> {
                 child: ElevatedButton(
                   onPressed: () {
                     Navigator.pushNamed(context, Status.route);
-
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF121212),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(30),
                     ),
-                    elevation: 5,
+                    elevation: 8, // ظل الزرار كما في الصورة
+                    shadowColor: Colors.black.withOpacity(0.5),
                   ),
                   child: const Text(
                     "متابعه",
                     style: TextStyle(
                       color: Colors.white,
-                      fontSize: 20,
+                      fontSize: 22,
                       fontFamily: "Cairo",
                       fontWeight: FontWeight.bold,
                     ),
@@ -106,7 +104,7 @@ class _PassengerDataState extends State<PassengerData> {
     );
   }
 
-  // الويدجت المسؤولة عن شكل الحقول في الصورة
+  // الويدجت المعدلة بالكامل لضبط الظل والـ Label
   Widget buildReadOnlyField({
     required String label,
     required String value,
@@ -117,32 +115,32 @@ class _PassengerDataState extends State<PassengerData> {
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          // الإطار الرئيسي مع الظل الخفيف
+          // الحاوية الأساسية مع الظل السفلي
           Container(
             width: double.infinity,
-            height: 65,
+            height: 75,
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(15),
-              border: Border.all(color: Colors.grey.shade300, width: 1.5),
+              border: Border.all(color: Colors.grey.shade200, width: 1.5),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.02),
-                  blurRadius: 10,
-                  offset: const Offset(5, 5),
+                  color: Colors.black.withOpacity(0.08), // درجة الشفافية للظل
+                  blurRadius: 12, // مدى انتشار الظل
+                  offset: const Offset(0, 8), // تحريك الظل للأسفل فقط
                 ),
               ],
             ),
             padding: const EdgeInsets.symmetric(horizontal: 15),
             child: Row(
               children: [
-                Icon(icon, color: Colors.grey.shade500, size: 28),
+                Icon(icon, color: Colors.grey.shade400, size: 28),
                 const Spacer(),
                 Text(
                   value,
                   style: TextStyle(
                     fontSize: 20,
-                    color: Colors.grey.shade600,
+                    color: Colors.grey.shade700,
                     fontFamily: "Cairo",
                     fontWeight: FontWeight.w600,
                   ),
@@ -150,17 +148,18 @@ class _PassengerDataState extends State<PassengerData> {
               ],
             ),
           ),
-          // العنوان (Label) الذي يقطع الخط
+
+          // العنوان (Label)
           Positioned(
-            top: -20,
-            right: 20,
+            top: -22, // رفعه للأعلى ليقطع الخط بوضوح
+            right: 15,
             child: Container(
-              color: Colors.white,
-              padding: const EdgeInsets.symmetric(horizontal: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              color: Colors.white, // نفس لون الخلفية لإخفاء البوردر خلف النص
               child: Text(
                 label,
                 style: const TextStyle(
-                  fontSize: 24,
+                  fontSize: 22,
                   fontFamily: "Cairo",
                   fontWeight: FontWeight.bold,
                   color: Colors.black,

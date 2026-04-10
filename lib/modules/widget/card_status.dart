@@ -33,7 +33,7 @@ class _CardStatusState extends State<CardStatus> {
           children: [
             // الـ Checkbox على اليسار
             Transform.scale(
-              scale: 1.2, // لتكبير حجم المربع قليلاً
+              scale: 1.1, // لتكبير حجم المربع قليلاً
               child: Checkbox(
                 value: isChecked,
                 activeColor: Colors.black, // لون المربع لما يتفعل
