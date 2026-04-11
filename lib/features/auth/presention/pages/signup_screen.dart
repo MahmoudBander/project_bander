@@ -37,7 +37,10 @@ class _signup_screenState extends State<signup_screen> {
                     ),
                   ),
                   const SizedBox(width: 15),
-                  Image.asset("assets/images/logo_img/ion_train-sharp.png", height: 45),
+                  Image.asset(
+                    "assets/images/logo_img/ion_train-sharp.png",
+                    height: 45,
+                  ),
                 ],
               ),
             ),
@@ -97,7 +100,9 @@ class _signup_screenState extends State<signup_screen> {
                         icon: Icons.lock,
                         isPass: true,
                         isHidden: _isPasswordHidden,
-                        onToggle: () => setState(() => _isPasswordHidden = !_isPasswordHidden),
+                        onToggle: () => setState(
+                          () => _isPasswordHidden = !_isPasswordHidden,
+                        ),
                         keyboardType: TextInputType.text,
                       ),
 
@@ -108,7 +113,10 @@ class _signup_screenState extends State<signup_screen> {
                         icon: Icons.lock,
                         isPass: true,
                         isHidden: _isConfirmPasswordHidden,
-                        onToggle: () => setState(() => _isConfirmPasswordHidden = !_isConfirmPasswordHidden),
+                        onToggle: () => setState(
+                          () => _isConfirmPasswordHidden =
+                              !_isConfirmPasswordHidden,
+                        ),
                         keyboardType: TextInputType.text,
                       ),
 
@@ -119,19 +127,41 @@ class _signup_screenState extends State<signup_screen> {
                         width: double.infinity,
                         height: 60,
                         child: ElevatedButton(
-                          onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const LoginScreen())),
+                          onPressed: () async {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const LoginScreen(),
+                              ),
+
+                            );
+                            // final result = await apiService.register(
+                            //   name: 'Mohamed',
+                            //   email: 'Mohamed@gnail',
+                            //   password: 'P@\$\$w0rd',
+                            //   phone: '012345678',
+                            // );
+                            //
+                            // if (result['success']) {
+                            //   print('Registered successfully: ${result['data']}');
+                            // } else {
+                            //   print('Registration failed: ${result['message']}');
+                            // }
+                          },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.black,
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(35)),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(35),
+                            ),
                           ),
                           child: const Text(
-                              "انشاء حساب",
-                              style: TextStyle(
-                                  fontFamily: 'Cairo',
-                                  color: Colors.white,
-                                  fontSize: 22,
-                                  fontWeight: FontWeight.bold
-                              )
+                            "انشاء حساب",
+                            style: TextStyle(
+                              fontFamily: 'Cairo',
+                              color: Colors.white,
+                              fontSize: 22,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ),
                       ),
@@ -164,12 +194,12 @@ class _signup_screenState extends State<signup_screen> {
     child: Padding(
       padding: const EdgeInsets.only(right: 10, bottom: 5),
       child: Text(
-          label,
-          style: const TextStyle(
-              fontFamily: 'Cairo',
-              fontSize: 20,
-              fontWeight: FontWeight.w700
-          )
+        label,
+        style: const TextStyle(
+          fontFamily: 'Cairo',
+          fontSize: 20,
+          fontWeight: FontWeight.w700,
+        ),
       ),
     ),
   );
@@ -178,8 +208,8 @@ class _signup_screenState extends State<signup_screen> {
   Widget _buildSmallInput(String hint) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 15),
     decoration: BoxDecoration(
-        color: const Color(0xFFEEEEEE),
-        borderRadius: BorderRadius.circular(25)
+      color: const Color(0xFFEEEEEE),
+      borderRadius: BorderRadius.circular(25),
     ),
     child: TextField(
       keyboardType: TextInputType.text,
@@ -188,9 +218,9 @@ class _signup_screenState extends State<signup_screen> {
         border: InputBorder.none,
         hintText: hint,
         hintStyle: const TextStyle(
-            fontFamily: 'Cairo',
-            fontSize: 14,
-            color: Colors.grey
+          fontFamily: 'Cairo',
+          fontSize: 14,
+          color: Colors.grey,
         ),
       ),
     ),
@@ -206,8 +236,8 @@ class _signup_screenState extends State<signup_screen> {
     TextInputType keyboardType = TextInputType.text,
   }) => Container(
     decoration: BoxDecoration(
-        color: const Color(0xFFEEEEEE),
-        borderRadius: BorderRadius.circular(30)
+      color: const Color(0xFFEEEEEE),
+      borderRadius: BorderRadius.circular(30),
     ),
     child: TextField(
       keyboardType: keyboardType,
@@ -215,24 +245,27 @@ class _signup_screenState extends State<signup_screen> {
       style: const TextStyle(fontFamily: 'Cairo', fontSize: 15),
       decoration: InputDecoration(
         border: InputBorder.none,
-        contentPadding: const EdgeInsets.symmetric(vertical: 15, horizontal: 20),
+        contentPadding: const EdgeInsets.symmetric(
+          vertical: 15,
+          horizontal: 20,
+        ),
         hintText: hint,
         hintStyle: const TextStyle(
-            fontFamily: 'Cairo',
-            fontSize: 16,
-            color: Colors.grey
+          fontFamily: 'Cairo',
+          fontSize: 16,
+          color: Colors.grey,
         ),
         // الأيقونة الأساسية أصبحت في اليسار لتطابق شاشة الدخول
         prefixIcon: Icon(icon, color: Colors.black),
         // أيقونة العين أصبحت في اليمين
         suffixIcon: isPass
             ? IconButton(
-          icon: Icon(
-              (isHidden ?? true) ? Icons.visibility_off : Icons.visibility,
-              color: Colors.grey
-          ),
-          onPressed: onToggle,
-        )
+                icon: Icon(
+                  (isHidden ?? true) ? Icons.visibility_off : Icons.visibility,
+                  color: Colors.grey,
+                ),
+                onPressed: onToggle,
+              )
             : null,
       ),
     ),

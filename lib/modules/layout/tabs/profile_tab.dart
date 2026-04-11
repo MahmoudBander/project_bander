@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:project_bander/features/auth/presention/pages/login_screen.dart';
+import 'package:project_bander/modules/layout/tabs/setting/help_center_screen.dart';
+import 'package:project_bander/modules/layout/tabs/setting/settings_screen.dart';
 import '../../../core/theme/app_color.dart';
 import '../../widget/row_widget.dart';
 import 'home_tab.dart';
@@ -83,21 +86,33 @@ class _ProfileTabState extends State<ProfileTab> {
           ),
         ),
         RowWidget(
+          onTap: (){},
           title: "مدير كلمة المرور",
           icon: Icons.lock,
         ),
         SizedBox(height: 10,),
         RowWidget(
+          onTap: (){
+            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=> SettingsScreen()));
+
+          },
           title: "إعدادات",
           icon: Icons.settings,
         ),
         SizedBox(height: 10,),
         RowWidget(
+          onTap: (){
+            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=> HelpCenterScreen()));
+
+          },
           title: "مركز المساعدة",
           icon: Icons.help,
         ),
         SizedBox(height: 10,),
         RowWidget(
+          onTap: (){
+            Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=> LoginScreen()));
+          },
           title: "تسجيل الخروج",
           icon: Icons.logout_outlined,
         ),

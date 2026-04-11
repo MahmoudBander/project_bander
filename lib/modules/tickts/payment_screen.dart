@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:project_bander/modules/tickts/confirm_payment.dart';
 
 class PaymentScreen extends StatefulWidget {
   // 1. استقبال السعر الإجمالي من الشاشة السابقة
@@ -128,6 +129,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
                     height: 72,
                     child: ElevatedButton(
                       onPressed: () {
+                        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => ConfirmPayment()));
                         String method = "";
                         switch (selectedPaymentMethod) {
                           case 0: method = "بطاقة ائتمان"; break;

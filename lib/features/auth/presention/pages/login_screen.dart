@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:project_bander/modules/layout/home.dart';
 
 // --- استدعاء شاشات التطبيق ---
+import '../../../../api/ api_handler.dart';
 import 'signup_screen.dart';
 
 import 'forgot_password_screen.dart';
@@ -125,8 +126,26 @@ class _LoginScreenState extends State<LoginScreen> {
                         width: double.infinity,
                         height: 60,
                         child: ElevatedButton(
-                          onPressed: () {
-                            Navigator.pushReplacementNamed(context, Home.route);
+                          onPressed: () async {
+                            Navigator.pushNamedAndRemoveUntil(
+                              context,
+                              Home.route,
+                                  (route) => false, // بيمسح الصفحات اللي فاتت عشان يظهر البوتوم بار كأنك لسه داخل
+                              arguments: 4,     // رقم 3 هو الـ Index بتاع صفحة "تذاكري" في الـ list بتاعتك
+                            );
+                            // Navigator.pushReplacementNamed(context, Home.route);
+                            final apiService = ApiService();
+
+                            final result = await apiService.login(
+                              email: 'Mahmoud@gnail',
+                              password: 'P@\$\$w0rd',
+                            );
+
+                            if (result['success']) {
+                              print('Login successful: ${result['data']}');
+                            } else {
+                              print('Login failed: ${result['message']}');
+                            }
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.black,

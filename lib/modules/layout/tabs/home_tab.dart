@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:project_bander/modules/layout/data/details_screen/available_flights.dart';
 import '../../../core/theme/app_color.dart';
 import '../../widget/drawer/my_custom_drawer.dart';
 import '../data/passenger_data.dart';
@@ -167,7 +168,7 @@ class _HomeTabState extends State<HomeTab> {
                     height: 60,
                     child: ElevatedButton(
                       onPressed: () {
-                        Navigator.pushNamed(context, PassengerData.route);
+                        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) =>AvailableFlights()));
 
                       },
                       style: ElevatedButton.styleFrom(

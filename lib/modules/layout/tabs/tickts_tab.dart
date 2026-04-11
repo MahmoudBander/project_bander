@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:project_bander/modules/widget/trip_model.dart';
 
 import '../data/details_screen/details_screen.dart';
+import '../home.dart';
 
 class TicktsTab extends StatefulWidget {
   static const route = "TicktsTab";
@@ -14,668 +15,575 @@ class TicktsTab extends StatefulWidget {
 }
 
 class _TicktsTabState extends State<TicktsTab> {
-  final List<TripDetails> trips = [
-    TripDetails(
-      trainName: 'قطار النيل السريع',
-      tripType: 'VIP',
-      from: 'القاهرة',
-      to: 'أسوان',
-      date: '25 ديسمبر 2025',
-      stations: [
-        Station(
-          name: 'محطة القاهرة (رمسيس)',
-          time: 'وقت المغادرة 10:00 صباحاً',
-          isDeparture: true,
-        ),
-        Station(
-          name: 'محطة الأقصر',
-          time: 'وقت الوصول 10:00 مساءً',
-          isDeparture: false,
-        ),
-        Station(
-          name: 'محطة أسوان',
-          time: 'وقت الوصول 8:00 مساءً',
-          isDeparture: false,
-        ),
-      ],
-      ticketTypes: [
-        TicketType(
-          name: 'درجة أولى',
-          description: 'مقاعد مريحة',
-          price: '150 ج.م',
-          discount: 'خصم 10% للحجز المبكر',
-        ),
-        TicketType(
-          name: 'درجة ثانية',
-          description: 'مقاعد مريحة',
-          price: '100 ج.م',
-          discount: '',
-        ),
-      ],
-    ),
-    TripDetails(
-      trainName: 'رحالة الصحراء',
-      tripType: 'نوم',
-      from: 'الاسكندرية',
-      to: 'الاقصر',
-      date: '26 ديسمبر 2025',
-      stations: [
-        Station(
-          name: 'محطة الاسكندرية',
-          time: 'وقت المغادرة 10:00 صباحاً',
-          isDeparture: true,
-        ),
-        Station(
-          name: 'محطة القاهرة',
-          time: 'وقت الوصول 4:00 مساءً',
-          isDeparture: false,
-        ),
-        Station(
-          name: 'محطة الاقصر',
-          time: 'وقت الوصول 8:00 مساءً',
-          isDeparture: false,
-        ),
-      ],
-      ticketTypes: [
-        TicketType(
-          name: 'درجة أولى',
-          description: 'عربة نوم',
-          price: '250 ج.م',
-          discount: 'خصم 5%',
-        ),
-        TicketType(
-          name: 'درجة ثانية',
-          description: 'مقاعد نوم',
-          price: '200 ج.م',
-          discount: '',
-        ),
-      ],
-    ),
-    TripDetails(
-      trainName: 'سريع البحر الاحمر',
-      tripType: 'سريع',
-      from: 'القاهرة',
-      to: 'الغردقة',
-      date: '27 ديسمبر 2025',
-      stations: [
-        Station(
-          name: 'محطة القاهرة',
-          time: 'وقت المغادرة 10:00 صباحاً',
-          isDeparture: true,
-        ),
-        Station(
-          name: 'محطة السويس',
-          time: 'وقت الوصول 1:00 مساءً',
-          isDeparture: false,
-        ),
-        Station(
-          name: 'محطة الغردقة',
-          time: 'وقت الوصول 5:00 مساءً',
-          isDeparture: false,
-        ),
-      ],
-      ticketTypes: [
-        TicketType(
-          name: 'درجة أولى',
-          description: 'مقاعد مريحة',
-          price: '180 ج.م',
-          discount: 'خصم 15%',
-        ),
-        TicketType(
-          name: 'درجة ثانية',
-          description: 'مقاعد عادية',
-          price: '80 ج.م',
-          discount: '',
-        ),
-      ],
-    ),
+  String selectedTab = 'القادمة';
+
+  final List<Map<String, dynamic>> upcomingTickets = [
+    {
+      'status': 'قادمة',
+      'route': 'القاهرة ← اسوان',
+      'date': 'الاثنين , 28 اكتوبر , 8:30 صباحا',
+      'price': '300.00 ج.م',
+      'seatInfo': 'عربة 3 مقعد 2IB,2IA',
+      'trainName': 'قطار النيل السريع',
+      'statusColor': const Color(0xffBF810E),
+      'statusBgColor': const Color(0xFFEFFF33).withOpacity(0.4),
+    },
+    {
+      'status': 'قادمة',
+      'route': 'الاقصر ← اسوان',
+      'date': 'الثلاثاء , 29 اكتوبر , 8:30 مساءا',
+      'price': '80.00 ج.م',
+      'seatInfo': 'عربة 3 مقعد 2IB,2IA',
+      'trainName': 'رحالة الصحراء',
+      'statusColor': const Color(0xffBF810E),
+      'statusBgColor': const Color(0xFFEFFF33).withOpacity(0.4),
+    },
   ];
+
+  final List<Map<String, dynamic>> completedTickets = [
+    {
+      'status': 'مكتملة',
+      'route': 'أسوان ← الأقصر',
+      'date': 'الاثنين , 28 اكتوبر , 8:30 صباحا',
+      'price': '300.00 ج.م',
+      'trainName': 'قطار النيل السريع',
+      'statusColor': Colors.green,
+      'statusBgColor': Colors.green.withOpacity(0.2),
+    },
+  ];
+
+  final List<Map<String, dynamic>> cancelledTickets = [];
+
+  List<Map<String, dynamic>> getCurrentTickets() {
+    if (selectedTab == 'القادمة') {
+      return upcomingTickets;
+    } else if (selectedTab == 'المكتملة') {
+      return completedTickets;
+    } else {
+      return cancelledTickets;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              IconButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                },
-                icon: Icon(Icons.arrow_back, weight: 30),
+      body: Column(
+        children: [
+          Container(
+            height: 160,
+            width: double.infinity,
+            color: Colors.white,
+            child: Stack(
+              children: [
+                Positioned(
+                  left: 16,
+                  bottom: 30,
+                  child: IconButton(
+                    onPressed: () => Navigator.pop(context),
+                    icon: const Icon(Icons.arrow_back_ios, size: 20),
+                    color: Colors.black,
+                  ),
+                ),
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 40,
+                  child: Center(
+                    child: Text(
+                      'تذاكري',
+                      style: GoogleFonts.cairo(
+                        fontSize: 24,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Container(height: 1, width: double.infinity, color: Colors.grey[300]),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                _buildTabButton('الملغاة'),
+                const SizedBox(width: 10),
+                _buildTabButton('المكتملة'),
+                const SizedBox(width: 10),
+                _buildTabButton('القادمة'),
+              ],
+            ),
+          ),
+          Expanded(
+            child: getCurrentTickets().isEmpty
+                ? Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.inbox_outlined,
+                    size: 80,
+                    color: Colors.grey.shade300,
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    selectedTab == 'القادمة'
+                        ? 'لا توجد تذاكر قادمة'
+                        : selectedTab == 'المكتملة'
+                        ? 'لا توجد تذاكر مكتملة'
+                        : 'لا توجد تذاكر ملغاة',
+                    style: GoogleFonts.cairo(
+                      fontSize: 18,
+                      color: Colors.grey.shade500,
+                    ),
+                  ),
+                ],
               ),
+            )
+                : ListView.builder(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              itemCount: getCurrentTickets().length,
+              itemBuilder: (context, index) {
+                final ticket = getCurrentTickets()[index];
 
-              SizedBox(height: 10),
+                if (selectedTab == 'المكتملة') {
+                  return _buildSimpleTicketCard(
+                    status: ticket['status'],
+                    route: ticket['route'],
+                    date: ticket['date'],
+                    statusColor: ticket['statusColor'],
+                    statusBgColor: ticket['statusBgColor'],
+                    onCancel: () {},
+                    onDetails: () {
+                      _navigateToDetails(context, ticket);
+                    },
+                  );
+                }
 
-              Align(
-                alignment: Alignment.centerRight,
+                return _buildTicketCardFull(
+                  status: ticket['status'],
+                  route: ticket['route'],
+                  date: ticket['date'],
+                  price: ticket['price'],
+                  seatInfo: ticket['seatInfo'],
+                  trainName: ticket['trainName'],
+                  statusColor: ticket['statusColor'],
+                  statusBgColor: ticket['statusBgColor'],
+                  onCancel: () {},
+                  onDetails: () {
+                    _navigateToDetails(context, ticket);
+                  },
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // الدالة المعدلة لإرسال بيانات كاملة تحافظ على شكل صفحة التفاصيل
+  void _navigateToDetails(BuildContext context, Map<String, dynamic> ticket) {
+    String fromStation = ticket['route'].split(' ← ')[0];
+    String toStation = ticket['route'].split(' ← ')[1];
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => DetailsScreen(
+          tripDetails: TripDetails(
+            trainName: ticket['trainName'] ?? 'قطار النيل السريع',
+            from: fromStation,
+            to: toStation,
+            date: ticket['date'],
+            tripType: 'ذهاب فقط',
+            // بيانات افتراضية للمحطات عشان المخطط الزمني يظهر
+            stations: [
+              Station(name: fromStation, time: '08:30 ص', isDeparture: true),
+              Station(name: 'محطة وسيطة', time: '11:45 ص', isDeparture: false),
+              Station(name: toStation, time: '03:15 م', isDeparture: false),
+            ],
+            // بيانات افتراضية للتذاكر عشان قسم الأسعار يظهر
+            ticketTypes: [
+              TicketType(
+                  name: 'درجة أولى',
+                  price: ticket['price'] ?? '300.00 ج.م',
+                  description: 'تكييف، وجبات، مقاعد مريحة'),
+              TicketType(
+                  name: 'درجة ثانية',
+                  price: '150.00 ج.م',
+                  description: 'تكييف، مقاعد اقتصادية'),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTabButton(String title) {
+    bool isSelected = selectedTab == title;
+    return Expanded(
+      child: GestureDetector(
+        onTap: () {
+          setState(() {
+            selectedTab = title;
+          });
+        },
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          decoration: BoxDecoration(
+            color: isSelected ? const Color(0xFF1A1A1A) : Colors.white,
+            borderRadius: BorderRadius.circular(30),
+            border: Border.all(
+              color: isSelected ? Colors.transparent : Colors.grey.shade400,
+            ),
+          ),
+          child: Center(
+            child: Text(
+              title,
+              style: GoogleFonts.cairo(
+                color: isSelected ? Colors.white : Colors.black,
+                fontWeight: FontWeight.w700,
+                fontSize: 20,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSimpleTicketCard({
+    required String status,
+    required String route,
+    required String date,
+    required Color statusColor,
+    required Color statusBgColor,
+    VoidCallback? onCancel,
+    VoidCallback? onDetails,
+  }) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 16),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+        border: Border.all(color: Colors.grey.shade100),
+      ),
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                decoration: BoxDecoration(
+                  color: statusBgColor,
+                  borderRadius: BorderRadius.circular(20),
+                ),
                 child: Text(
-                  "الرحلات المتاحة",
+                  status,
                   style: GoogleFonts.cairo(
-                    fontSize: 36,
+                    fontSize: 12,
                     fontWeight: FontWeight.bold,
+                    color: statusColor,
                   ),
                 ),
               ),
-
-              SizedBox(height: 15),
-
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: [
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 8,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: Colors.black, width: 1),
-                      ),
-                      child: Row(
-                        children: [
-                          Icon(Icons.keyboard_arrow_down, size: 18),
-                          SizedBox(width: 5),
-                          Text(
-                            "السعر",
-                            style: GoogleFonts.cairo(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    SizedBox(width: 5),
-
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 8,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(58),
-                        border: Border.all(color: Colors.black, width: 1),
-                      ),
-                      child: Row(
-                        children: [
-                          Icon(Icons.keyboard_arrow_down, size: 18),
-                          SizedBox(width: 5),
-                          Text(
-                            "الوقت",
-                            style: GoogleFonts.cairo(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    SizedBox(width: 5),
-
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 8,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: Colors.black, width: 1),
-                      ),
-                      child: Row(
-                        children: [
-                          Icon(Icons.keyboard_arrow_down, size: 18),
-                          SizedBox(width: 5),
-                          Text(
-                            "الفئة",
-                            style: GoogleFonts.cairo(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    SizedBox(width: 5),
-
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 8,
-                      ),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: Colors.black, width: 1),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(Icons.keyboard_arrow_down, size: 18),
-                          SizedBox(width: 2),
-                          Text(
-                            "نوع القطار",
-                            style: GoogleFonts.cairo(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(height: 20),
-
-              Container(
-                width: 411,
-                height: 180,
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(25),
-                  border: Border.all(color: Colors.white),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Color(0x00000040).withOpacity(0.4),
-                      blurRadius: 4,
-                      offset: const Offset(0, 6),
-                    ),
-                  ],
-                ),
-                child: Row(
-                  children: [
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 6,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.amberAccent,
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Text(
-                            "VIP",
-                            style: GoogleFonts.cairo(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w400,
-                              color: Colors.black87,
-                            ),
-                          ),
-                        ),
-                        SizedBox(
-                          width: 100,
-                          child: ElevatedButton(
-                            onPressed: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) =>
-                                      DetailsScreen(tripDetails: trips[0]),
-                                ),
-                              );
-                            },
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.black,
-                              foregroundColor: Colors.white,
-                              padding: const EdgeInsets.symmetric(vertical: 10),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(75),
-                              ),
-                            ),
-                            child: Text(
-                              "تفاصيل",
-                              style: GoogleFonts.cairo(
-                                fontSize: 18,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(width: 2),
-                    Expanded(
-                      flex: 2,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            "قطار النيل السريع",
-                            style: GoogleFonts.cairo(
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.black,
-                            ),
-                            textAlign: TextAlign.right,
-                          ),
-                          Text(
-                            "القاهرة (10:00 ص) ← أسوان (8:00 م)",
-                            style: GoogleFonts.cairo(
-                              fontSize: 14,
-                              color: Colors.black87,
-                            ),
-                            textAlign: TextAlign.right,
-                          ),
-                          Text(
-                            "المدة 10 ساعات",
-                            style: GoogleFonts.cairo(
-                              fontSize: 13,
-                              color: Colors.grey,
-                            ),
-                            textAlign: TextAlign.right,
-                          ),
-                          Text(
-                            "300-150ج.م",
-                            style: GoogleFonts.cairo(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.black,
-                            ),
-                            textAlign: TextAlign.right,
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              Text(
-                                "25 مقعد متاح",
-                                style: GoogleFonts.cairo(
-                                  fontSize: 13,
-                                  color: Colors.grey,
-                                ),
-                              ),
-                              const SizedBox(width: 4),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(height: 15),
-              Container(
-                width: 411,
-                height: 180,
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(25),
-                  border: Border.all(color: Colors.white),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Color(0x00000040).withOpacity(0.4),
-                      blurRadius: 4,
-                      offset: const Offset(0, 6),
-                    ),
-                  ],
-                ),
-                child: Row(
-                  children: [
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 6,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.blueAccent,
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Text(
-                            "نوم",
-                            style: GoogleFonts.cairo(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w400,
-                              color: Colors.black87,
-                            ),
-                          ),
-                        ),
-
-                        SizedBox(
-                          width: 100,
-                          child: ElevatedButton(
-                            onPressed: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) =>
-                                      DetailsScreen(tripDetails: trips[1]),
-                                ),
-                              );
-                            },
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.black,
-                              foregroundColor: Colors.white,
-                              padding: const EdgeInsets.symmetric(vertical: 10),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(75),
-                              ),
-                            ),
-                            child: Text(
-                              "تفاصيل",
-                              style: GoogleFonts.cairo(
-                                fontSize: 18,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(width: 2),
-                    Expanded(
-                      flex: 2,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            "رحالة الصحراء",
-                            style: GoogleFonts.cairo(
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.black,
-                            ),
-                            textAlign: TextAlign.right,
-                          ),
-                          Text(
-                            "الاسكندرية (10:00 ص) ← الاقصر (8:00 م)",
-                            style: GoogleFonts.cairo(
-                              fontSize: 14,
-                              color: Colors.black87,
-                            ),
-                            textAlign: TextAlign.right,
-                          ),
-                          Text(
-                            "المدة 10 ساعات",
-                            style: GoogleFonts.cairo(
-                              fontSize: 13,
-                              color: Colors.grey,
-                            ),
-                            textAlign: TextAlign.right,
-                          ),
-                          Text(
-                            "250-250ج.م",
-                            style: GoogleFonts.cairo(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.black,
-                            ),
-                            textAlign: TextAlign.right,
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              Text(
-                                ' 15 مقعد متاح',
-                                style: GoogleFonts.cairo(
-                                  fontSize: 13,
-                                  color: Colors.grey,
-                                ),
-                              ),
-                              const SizedBox(width: 4),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(height: 15),
-              Container(
-                width: 411,
-                height: 180,
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(25),
-                  border: Border.all(color: Colors.white),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Color(0x00000040).withOpacity(0.4),
-                      blurRadius: 4,
-                      offset: const Offset(0, 6),
-                    ),
-                  ],
-                ),
-                child: Row(
-                  children: [
-                    Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 6,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.grey,
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Text(
-                            "سريع",
-                            style: GoogleFonts.cairo(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w400,
-                              color: Colors.black87,
-                            ),
-                          ),
-                        ),
-                        SizedBox(
-                          width: 100,
-                          child: ElevatedButton(
-                            onPressed: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) =>
-                                      DetailsScreen(tripDetails: trips[2]),
-                                ),
-                              );
-                            },
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.black,
-                              foregroundColor: Colors.white,
-                              padding: const EdgeInsets.symmetric(vertical: 10),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(75),
-                              ),
-                            ),
-                            child: Text(
-                              "تفاصيل",
-                              style: GoogleFonts.cairo(
-                                fontSize: 18,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(width: 2),
-                    Expanded(
-                      flex: 2,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            "سريع البحر الاحمر",
-                            style: GoogleFonts.cairo(
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.black,
-                            ),
-                            textAlign: TextAlign.right,
-                          ),
-                          Text(
-                            "القاهرة (10:00 ص) ← الغردقة (8:00 م)",
-                            style: GoogleFonts.cairo(
-                              fontSize: 14,
-                              color: Colors.black87,
-                            ),
-                            textAlign: TextAlign.right,
-                          ),
-                          Text(
-                            "المدة 7 ساعات",
-                            style: GoogleFonts.cairo(
-                              fontSize: 13,
-                              color: Colors.grey,
-                            ),
-                            textAlign: TextAlign.right,
-                          ),
-                          Text(
-                            "180-80ج.م",
-                            style: GoogleFonts.cairo(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.black,
-                            ),
-                            textAlign: TextAlign.right,
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              Text(
-                                ' 30 مقعد متاح',
-                                style: GoogleFonts.cairo(
-                                  fontSize: 13,
-                                  color: Colors.grey,
-                                ),
-                              ),
-                              const SizedBox(width: 4),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
+              Text(
+                route,
+                style: GoogleFonts.cairo(
+                  fontSize: 28,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ],
           ),
-        ),
+          const SizedBox(height: 15),
+          Align(
+            alignment: Alignment.centerRight,
+            child: Text(
+              date,
+              style: GoogleFonts.cairo(
+                color: Colors.grey,
+                fontSize: 18,
+                fontWeight: FontWeight.w400,
+              ),
+            ),
+          ),
+          const SizedBox(height: 30),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: ElevatedButton(
+                  onPressed: onCancel,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.white,
+                    foregroundColor: Colors.red,
+                    elevation: 2,
+                    shadowColor: Colors.red,
+                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(19),
+                    ),
+                  ),
+                  child: Text(
+                    "طلب استرداد",
+                    style: GoogleFonts.cairo(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 14,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 80),
+              Expanded(
+                child: ElevatedButton(
+                  onPressed: onDetails,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.black,
+                    foregroundColor: Colors.white,
+                    elevation: 0,
+                    shadowColor: Colors.transparent,
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(75),
+                    ),
+                  ),
+                  child: Text(
+                    "تفاصيل",
+                    style: GoogleFonts.cairo(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 16,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTicketCardFull({
+    required String status,
+    required String route,
+    required String date,
+    required String price,
+    required String seatInfo,
+    required String trainName,
+    required Color statusColor,
+    required Color statusBgColor,
+    VoidCallback? onCancel,
+    VoidCallback? onDetails,
+  }) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 16),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+        border: Border.all(color: Colors.grey.shade100),
+      ),
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                decoration: BoxDecoration(
+                  color: statusBgColor,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Text(
+                  status,
+                  style: GoogleFonts.cairo(
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                    color: statusColor,
+                  ),
+                ),
+              ),
+              Text(
+                route,
+                style: GoogleFonts.cairo(
+                  fontSize: 28,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 15),
+          Align(
+            alignment: Alignment.centerRight,
+            child: Text(
+              date,
+              style: GoogleFonts.cairo(
+                color: Colors.grey,
+                fontSize: 18,
+                fontWeight: FontWeight.w400,
+              ),
+            ),
+          ),
+          const SizedBox(height: 30),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Row(
+                children: [
+                  Text(
+                    "سعر التذكرة",
+                    style: GoogleFonts.cairo(
+                      color: Colors.black,
+                      fontSize: 19,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                  const SizedBox(width: 3),
+                  const Icon(
+                    Icons.price_change_rounded,
+                    color: Color(0xFF0A7A82),
+                    size: 25,
+                  ),
+                ],
+              ),
+              Row(
+                children: [
+                  Text(
+                    "المقعد",
+                    style: GoogleFonts.cairo(
+                      color: Colors.black,
+                      fontSize: 24,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                  const SizedBox(width: 5),
+                  const Icon(
+                    Icons.event_seat_rounded,
+                    color: Color(0xFF0A7A82),
+                    size: 25,
+                  ),
+                ],
+              ),
+              Row(
+                children: [
+                  Text(
+                    "القطار",
+                    style: GoogleFonts.cairo(
+                      color: Colors.black,
+                      fontSize: 24,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                  const SizedBox(width: 5),
+                  const Icon(Icons.train, color: Color(0xFF0A7A82), size: 25),
+                ],
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                price,
+                style: GoogleFonts.cairo(
+                  color: Colors.black,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              Text(
+                seatInfo,
+                style: GoogleFonts.cairo(
+                  color: Colors.black,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400,
+                ),
+              ),
+              Text(
+                trainName,
+                style: GoogleFonts.cairo(
+                  color: Colors.black,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 30),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              if (status != 'مكتملة' && status != 'ملغاة')
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed: onCancel,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      foregroundColor: Colors.red,
+                      elevation: 2,
+                      shadowColor: Colors.red,
+                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(19),
+                      ),
+                    ),
+                    child: Text(
+                      "الغاء",
+                      style: GoogleFonts.cairo(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 14,
+                      ),
+                    ),
+                  ),
+                ),
+              if (status != 'مكتملة' && status != 'ملغاة')
+                const SizedBox(width: 80),
+              Expanded(
+                child: ElevatedButton(
+                  onPressed: onDetails,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.black,
+                    foregroundColor: Colors.white,
+                    elevation: 0,
+                    shadowColor: Colors.transparent,
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(75),
+                    ),
+                  ),
+                  child: Text(
+                    "تفاصيل",
+                    style: GoogleFonts.cairo(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 16,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
